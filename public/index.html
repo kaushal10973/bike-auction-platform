@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TorqueBid Bike Auctions</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <strong>TorqueBid</strong>
+        <span>Live used motorcycle auctions</span>
+      </div>
+      <nav>
+        <button id="buyerTab" class="tab active">Buyer</button>
+        <button id="adminTab" class="tab">Admin</button>
+        <button id="logoutButton" class="ghost">Sign out</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="toolbar">
+        <div>
+          <h1>Live marketplace</h1>
+          <p>Bid in real time across verified used motorcycle auctions.</p>
+        </div>
+        <div class="status-strip">
+          <span id="connectionState">Connecting</span>
+          <span id="userState">Guest</span>
+        </div>
+      </section>
+
+      <section id="authPanel" class="auth-grid">
+        <form id="loginForm" class="panel">
+          <h2>Sign in</h2>
+          <input name="email" type="email" value="buyer@bike.local" autocomplete="email" required />
+          <input name="password" type="password" value="BuyerPass123!" autocomplete="current-password" required />
+          <button type="submit">Sign in</button>
+          <small>Admin demo: admin@bike.local / AdminPass123!</small>
+        </form>
+        <form id="registerForm" class="panel">
+          <h2>Create account</h2>
+          <input name="name" placeholder="Full name" required />
+          <input name="email" type="email" placeholder="Email" required />
+          <input name="password" type="password" placeholder="Strong password" minlength="8" required />
+          <button type="submit">Register</button>
+        </form>
+      </section>
+
+      <section id="buyerView" class="layout">
+        <div id="auctionList" class="auction-list"></div>
+        <aside id="detailPanel" class="detail-panel"></aside>
+      </section>
+
+      <section id="adminView" class="admin hidden">
+        <form id="auctionForm" class="panel admin-form">
+          <h2>Create auction</h2>
+          <input name="title" placeholder="Listing title" required />
+          <div class="two">
+            <input name="make" placeholder="Make" required />
+            <input name="model" placeholder="Model" required />
+          </div>
+          <div class="three">
+            <input name="year" type="number" placeholder="Year" required />
+            <input name="odometerKm" type="number" placeholder="Odometer km" required />
+            <input name="location" placeholder="Location" required />
+          </div>
+          <textarea name="description" placeholder="Condition, docs, service history" required></textarea>
+          <input name="imageUrl" placeholder="Image URL" required />
+          <div class="two">
+            <input name="startPrice" type="number" placeholder="Start price" required />
+            <input name="reservePrice" type="number" placeholder="Reserve price" required />
+          </div>
+          <div class="two">
+            <input name="startsInMinutes" type="number" value="1" min="0" />
+            <input name="durationMinutes" type="number" value="30" min="2" />
+          </div>
+          <button type="submit">Create listing</button>
+        </form>
+        <div id="adminList" class="admin-list"></div>
+      </section>
+    </main>
+
+    <div id="toast" role="status"></div>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

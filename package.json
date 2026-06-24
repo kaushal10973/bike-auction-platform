@@ -1,0 +1,20 @@
+{
+  "name": "bike-auction-platform",
+  "version": "1.0.0",
+  "description": "Production-grade used motorcycle live auction platform reference implementation.",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "auction",
+    "motorcycles",
+    "sse",
+    "observability"
+  ],
+  "license": "UNLICENSED"
+}
